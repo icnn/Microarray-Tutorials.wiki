@@ -88,8 +88,6 @@ Finally, check datMeta/datExpr ordering and reformat as necessary.
 
 #####(b) Download your data to your local computer or server before loading it into your R session
 
-You can download the prefrontal cortex expression data directly from the [GEO page](http://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE20295). For GSE20295_RAW.tar choose 'custom' download, and only select files with 'BA9' and '.CEL.gz' in the name. Download these files into a new directory 'GSE20295_PFC' and load it into R from there (remember to extract the raw data first with 7-zip). Also, take care to manually change GSM506039_1_1364_BA9_Pm.CEL.gz to GSM506039_1364_BA9_Pm.CEL.gz before moving on. This is an upload error in GEO - this kind of mistake definitely happens all the time.
-
 Use getGEO() to get phenotype data from the entire experiment, and create your datMeta.  
 
 `gse <- getGEO("GSE20295", GSEMatrix =TRUE,getGPL=FALSE)` 
@@ -99,6 +97,9 @@ Use getGEO() to get phenotype data from the entire experiment, and create your d
 `idx = which(datMeta$source_name_ch1 == "Postmortem brain prefrontal cortex")`  
 
 Create an index `idx` to later use in keeping only prefrontal cortex samples.  
+
+You can download the prefrontal cortex expression data directly from the GEO page [GSE20295](http://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE20295). For GSE20295_RAW.tar choose 'custom' download, and only select files with 'BA9' and '.CEL.gz' in the name. Download these files into a new directory 'GSE20295_PFC'. Use software such as [7-zip](http://www.7-zip.org/) to extract your new "GSE20295_PFC/GSE20295_RAW" folder. Then, take care to manually change GSM506039_1_1364_BA9_Pm.CEL.gz to GSM506039_1364_BA9_Pm.CEL.gz before moving on. This is an upload error in GEO - this kind of mistake definitely happens all the time.
+
 Next, simply use ReadAffy() to read in your pre-selected prefrontal cortex samples from your directory.
 
 `data.affy = ReadAffy(celfile.path = "./GSE20295_PFC/GSE20295_RAW")`  
