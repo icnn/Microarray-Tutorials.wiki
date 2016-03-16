@@ -30,6 +30,24 @@ Here are the steps for a basic Affymetrix microarray experiment:
 
 #### <a name="1"></a>1. Get Data
 
+For this tutorial we will be using data from GEO, experiment [GSE20295](http://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE20295). This is a Parkinson's disease multi-region brain study. In the tutorial, we will only be looking at the prefrontal cortex.
+
+It is key to download the [affy](http://www.ncbi.nlm.nih.gov/pubmed/14960456) R library for your Affymetrix experiment, since it contains functions for reading the raw data into your R session (ReadAffy) and normalization of Affymetrix arrays (rma).
+
+For your Affymetrix experiment, you have two choices for getting your data into your R session:    
+**(a)**You load your data directly from a source (such as [GEO](http://www.ncbi.nlm.nih.gov/geo/) or [ArrayExpress](https://www.ebi.ac.uk/arrayexpress/)) into your R session  
+**(b)**You download your data to your local computer or server before loading it into your R session
+ 
+Option **(a)** can fully utilize tools such as the [GEOquery](http://www.ncbi.nlm.nih.gov/pubmed/17496320) R library. Specific sources often have R libraries for downloading microarray data directly into your R session. In the code tutorial, we use GEOquery for option (a).
+
+Option **(b)** is more suitable if you are using data from your own experiment, OR you need to select specific parts of the entire dataset to analyze. Sometimes with large datasets (> 500 Mb) it is better to 'pre-filter', or only extract/download data that you need - in this experiment, we only want prefrontal cortex.
+
+######(a) Load your data directly from a source into your R session (using GEOquery R library)
+
+
+
+######(b) Download your data to your local computer or server before loading it into your R session
+
 #### <a name="2"></a>2. QC on Non-Normalized Data  
 
 #### <a name="3"></a>3. Normalization 
