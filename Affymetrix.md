@@ -17,33 +17,33 @@ In the future, this page will hold links to the more useful slides that accompan
 
 Here are the steps for a basic Affymetrix microarray experiment:  
 
-[1. Get Data](####1. Get Data)  
-[2. QC on Non-Normalized Data](####2. QC on Non-Normalized Data)  
-[3. Normalization](####3. Normalization)   
-[4. Batch Correction](####4. Batch Correction)   
-[5. Outlier Removal](####5. Outlier Removal)   
-[6. QC on Normalized Data](####6. QC on Normalized Data)   
-[7. Covariate Analysis](####7. Covariate Analysis)   
-[8. Annotating Probes](####8. Annotating Probes)   
-[9. Collapse Rows](####9. Collapse Rows)   
-[10. Differential Expression Analysis](####10. Differential Expression Analysis)   
+[1. Get Data](#1)  
+[2. QC on Non-Normalized Data](#2)  
+[3. Normalization](#3)   
+[4. Batch Correction](#4)   
+[5. Outlier Removal](#5)   
+[6. QC on Normalized Data](#6)   
+[7. Covariate Analysis](#7)   
+[8. Annotating Probes](#8)   
+[9. Collapse Rows](#9)   
+[10. Differential Expression Analysis](#10)   
 
-####1. Get Data
+#### <a name="1"></a>1. Get Data
 
-####2. QC on Non-Normalized Data  
+#### <a name="2"></a>2. QC on Non-Normalized Data  
 
-####3. Normalization 
+#### <a name="3"></a>3. Normalization 
 
-####4. Batch Correction
+#### <a name="4"></a>4. Batch Correction
 
-####5. Outlier Removal 
+#### <a name="5"></a>5. Outlier Removal 
 
-####6. QC on Normalized Data
+#### <a name="6"></a>6. QC on Normalized Data
 
-####7. Covariate Analysis  
+#### <a name="7"></a>7. Covariate Analysis  
 
-####8. Annotating Probes 
+#### <a name="8"></a>8. Annotating Probes 
 
-####9. Collapse Rows  
+#### <a name="9"></a>9. Collapse Rows  
 
-####10. Differential Expression Analysis  
+#### <a name="10"></a>10. Differential Expression Analysis  
