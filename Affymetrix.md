@@ -53,7 +53,7 @@ _You only need to use option **(a)** OR option **(b)** to get data into your R s
 
 Use `getGEO()` to get phenotype data from the entire experiment, and create your datMeta.  
 
-```
+```R
 gse <- getGEO("GSE20295", GSEMatrix =TRUE,getGPL=FALSE)
 datMeta = pData(gse[[1]])  
 rownames(datMeta) = datMeta[,2]
@@ -68,10 +68,12 @@ Next, use `getGEOSuppFiles()` to directly download .CEL.gz files onto your compu
 
 Use software such as [7-zip](http://www.7-zip.org/) to extract your new "GSE20295_RAW" folder. Also, take care to manually change GSM506039_1_1364_BA9_Pm.CEL.gz to GSM506039_1364_BA9_Pm.CEL.gz before moving on. This is an upload error in GEO - this kind of mistake definitely happens all the time.
 
-`filesPFC = paste(datMeta$geo_accession,"_",datMeta$title,".CEL.gz",sep="")[idx]`  
-`data.affy = ReadAffy(celfile.path = "./GSE20295/GSE20295_RAW", filenames = filesPFC)`    
-`datExpr = exprs(data.affy)`  
-`datMeta = datMeta[idx,]`   
+```R
+filesPFC = paste(datMeta$geo_accession,"_",datMeta$title,".CEL.gz",sep="")[idx]
+data.affy = ReadAffy(celfile.path = "./GSE20295/GSE20295_RAW", filenames = filesPFC)    
+datExpr = exprs(data.affy)  
+datMeta = datMeta[idx,]   
+```
 
 ReadAffy() created an affy object `data.affy` that only contains the prefrontal cortex samples that we are interested in. It is important for your affy object to only contain the samples you are investigating, since the normalization function rma() needs this affy object as input.
 
