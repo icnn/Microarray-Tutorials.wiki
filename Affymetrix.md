@@ -18,7 +18,7 @@ In the future, this page will hold links to the more useful slides that accompan
 Here are the steps for a basic Affymetrix microarray experiment:  
 
 [1. Get Data](#1)  
-[2. QC on Non-Normalized Data](#2)  
+[2. QC on Raw Data](#2)  
 [3. Normalization](#3)   
 [4. Batch Correction](#4)   
 [5. Outlier Removal](#5)   
@@ -129,7 +129,7 @@ Finally, check datMeta/datExpr ordering and reformat as necessary.
 
 Your datMeta and datExpr should look like this:[datMeta and datExpr Example](datExpr/datMeta example slide link)
 
-#### <a name="2"></a>2. QC on Non-Normalized Data  
+#### <a name="2"></a>2. QC on Raw Data  
 
 Before normalizing our data, we want to take a look at the raw data to make sure that it looks OK. We do Quality Control (QC) tests to do this. First, we log2 normalize our data just for these tests (and check out the dimensions):
 
@@ -174,7 +174,7 @@ An MDS (Multi-Dimensional Scaling) plot uses principal coordinate analysis to fi
 
 #### <a name="3"></a>3. Normalization 
 
-Normalization helps to remove experimental error from microarray experiments. [RMA (robust multichip average) normalization](http://www.ncbi.nlm.nih.gov/pubmed/12925520) is a tool designed specifically for Affymetrix arrays. It performs background correction, probe summarization, quantile normalization and log2 transformation. Background correction eliminates microarray 'noise', ie. removes the probes that bind to nothing but emit signal. Probe summarization takes the expression from each probe and summarizes it to its 'probe set' using median polishing. 
+Normalization helps to remove experimental error from microarray experiments. [RMA (robust multichip average) normalization](http://www.ncbi.nlm.nih.gov/pubmed/12925520) is a tool designed specifically for Affymetrix arrays. It performs background correction, probe summarization, quantile normalization and log2 transformation. Background correction eliminates microarray 'noise', ie. removes the probes that bind to nothing but emit signal. Probe summarization takes the expression from each probe and summarizes it to its 'probe set' using median polishing. Each row in datExpr will be a probe set after normalization.
 
 `datExpr = rma(data.affy, background=T, normalize=T, verbose=T)`  
 `datExpr = exprs(datExpr)`
@@ -185,13 +185,129 @@ Normalization helps to remove experimental error from microarray experiments. [R
 
 #### <a name="4"></a>4. Batch Correction
 
+Sequencing run batches usually contribute the most to variance within an Affymetrix microarray dataset. It is important to remove the 'batch effects' before analyzing the dataset for phenotypic differences. First, we extract batch information (the sequencing run date) from our affy object.
+
+`batch = protocolData(data.affy)$ScanDate`  
+`batch = substr(batch,1,8)`  
+`batch = as.factor(batch)`  
+`table(batch)`  
+`datMeta$Batch = batch`  
+`plot(mds$points,col=as.numeric(datMeta$Batch),pch=19)`  
+`legend("topright",legend = levels(datMeta$Batch),fill = as.numeric(as.factor(levels(datMeta$Batch))))`  
+
+[MDS Plot Post-Normalization by Batch Example](link to slide)  
+As can be seen in the MDS plot, the samples are clearly separating by batch at this stage.  
+
+We use [ComBat](http://www.ncbi.nlm.nih.gov/pubmed/16632515) from the [sva](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3307112/) R library to remove batch effects from our dataset.  It uses either parametric or non-parametric empirical Bayes frameworks for adjusting data for batch effects. We need to remove all singular batches before moving on, since batch effects cannot be properly measured (and consequently removed) from a single batch. From our `table(batch)` command, we can see that we have one singular batch, "09/04/03".
+
+`to_remove = (datMeta$Batch == "09/04/03")`  
+`datExpr = datExpr[,!to_remove]`  
+`datMeta = datMeta[!to_remove,]`  
+`datMeta$Batch = droplevels(datMeta$Batch)` 
+
+We can now remove batch contributions from our expression data.
+
+`mod = model.matrix(~datMeta$Dx)`     
+`batch = as.factor(datMeta$Batch)`  
+`datExpr.combat = ComBat(dat = datExpr,batch = batch,mod = mod)`  
+`datExpr = datExpr.combat`  
+
+`mds = cmdscale(dist(t(datExpr)),eig=TRUE)`  
+`plot(mds$points,col=as.numeric(datMeta$Dx),pch=19)`  
+`legend("topright",legend = levels(datMeta$Dx),fill = as.numeric(as.factor(levels(datMeta$Dx))))`  
+`plot(mds$points,col=as.numeric(datMeta$Batch),pch=19)`  
+`legend("topright",legend = levels(datMeta$Batch),fill = as.numeric(as.factor(levels(datMeta$Batch))))`  
+
+[MDS Plot Post-ComBat Dx Example](link to slide)  
+[MDS Plot Post-ComBat Batch Example](link to slide)  
+As can be seen in the MDS plots, ComBat effectively removes the variance due to batch from our dataset, which allows the variance due to phenotype (Control v. Parkinson's Disease) to come to the forefront.
+
 #### <a name="5"></a>5. Outlier Removal 
+
+Outliers can detract from 'true' phenotypic signal in a dataset. An outlier will commonly be a sample that doesn't have much variance in gene expression at all. We identify these outliers with network connectivity based statistics, and then remove these outliers from the data. This approach is especially effective when preparing data for a gene co-expression network experiment, which utilize tools such as Weighted Gene Co-Expression Network Analysis (WGCNA). 
+
+First, we plot do hierarchical clustering on our samples to visually identify potential outliers.  
+`colnames(datExpr)=datMeta$geo_accession`
+`tree = hclust(dist(t(datExpr)), method="average")`
+`plot(tree)`
+
+[Sample Tree Example](link to slide)  
+Evidently, sample GSM506064 does not cluster with the other samples. Let's see if network statistics can confirm that this sample is an outlier.
+
+`normadj = (0.5 + 0.5*bicor(datExpr))^2`  
+`netsummary = fundamentalNetworkConcepts(normadj)`  
+`C = netsummary$Connectivity`  
+`Z.C = (C-mean(C))/sqrt(var(C))`  
+`to_keep = abs(Z.C) < 2`  
+`table(to_keep)`  
+`colnames(datExpr)[!to_keep]`
+
+Network analysis indicates that sample GSM506044 is an outlier in our dataset, which disagrees with the hierarchical clustering tree. This is OK though, since the connectivity measure is much more indicative of a sample that does not contribute to the group _variance_. The hierarchical clustering measure is more indicative of _similarity_ in expression, which is not as important to a microarray experiment as variance across phenotypes.
+
+So we choose to remove sample GSM506044 from our dataset.  
+`datExpr = datExpr[,to_keep]`  
+`datMeta = datMeta[to_keep,]`  
 
 #### <a name="6"></a>6. QC on Normalized Data
 
+We now perform the same three QC tests as before on our normalized, batch corrected, and outlier removed dataset. 
+
+`dim(datExpr)`  
+`dim(datMeta)`  
+
+#####(a) Boxplot
+
+`boxplot(datExpr,range=0, col = as.numeric(datMeta$Dx), xaxt='n', xlab = "Array", main = "Boxplot Normalized", ylab = "Intensity")`
+`legend("topright",legend = levels(datMeta$Dx),fill = as.numeric(as.factor(levels(datMeta$Dx))))`
+
+[Boxplot Finalized Dataset Example](link to slide)  
+The medians/means of the samples should be about the same.
+
+#####(b) Histogram
+
+`i=1`  
+`plot(density((datExpr[,i]),na.rm=T),col = as.numeric(datMeta$Dx[i]),main = "Hist of Log2 Exp", xlab="log2 exp")`  
+`for(i in 2:27){lines(density((datExpr[,i]),na.rm=T), col = as.numeric(datMeta$Dx)[i],)}`  
+`legend("topright",legend = levels(datMeta$Dx),fill = as.numeric(as.factor(levels(datMeta$Dx))))`   
+
+[Histogram Finalized Dataset Example](link to slide)  
+The different sample lines should overlap much more strongly than before. 
+
+#####(c) MDS Plot
+
+`mds = cmdscale(dist(t(datExpr)),eig=TRUE)`  
+`plot(mds$points,col=as.numeric(datMeta$Dx),pch=19)`  
+`legend("topright",legend = levels(datMeta$Dx),fill = as.numeric(as.factor(levels(datMeta$Dx))))`  
+
+[MDS Plot Finalized Dataset Example](link to slide)  
+The control and Parkinson's disease samples should clearly separate from each other. 
+
 #### <a name="7"></a>7. Covariate Analysis  
 
+It’s important that all biological and technical covariates are not confounded by group/disease state. We don’t want the other factors (ie. sex, age) to be correlated with disease state (Dx). Thus, we want the p-value of the t-test (or F-test, if you have multiple disease states) of the coefficients predicting disease state from factors such as age, gender, batch, etc. to be _greater than_ 0.05. If this is not the case for one of your factors, then you will need to take steps to remove confounders. _This step of the analysis is discussed in more detail in [Shared Features](https://github.com/icnn/Microarray-Tutorials/wiki/Shared-Features)_.
+
+`par(mfrow=c(2,2))`  
+`par(mar=c(3,2,3,2))`  
+`plot(datMeta$Dx, ylab="Number", main="Subjects")`  
+`for(i in c(6,7,9)){`  
+`  if( i == 6 || i == 9 ){`  
+`    print(paste(i,"Character Graph",sep=" "))`  
+`    A = anova(lm(as.numeric(as.factor(datMeta[,i])) ~ datMeta$Dx)); p = A$"Pr(>F)"[1]`     
+`    plot(as.factor(datMeta[,i]) ~ datMeta$Dx, main=paste(colnames(datMeta)[i]," p=", signif(p,2)), ylab="", xlab="")`  
+`  }`  
+`  else{`  
+`    print(paste(i,"Number Graph",sep=" "))`  
+`    A = anova(lm(as.numeric(datMeta[,i]) ~ datMeta$Dx)); p = A$"Pr(>F)"[1]`     
+`    plot(as.numeric(as.character(datMeta[,i])) ~ datMeta$Dx, main=paste(colnames(datMeta)[i]," p=", signif(p,2)),`   `ylab="", xlab="")`  
+`  }`  
+`}`
+
+[Covariate Plot Example](link to slide)  
+Lucky for us, we do not have any obvious confounds in our dataset.  
+
 #### <a name="8"></a>8. Annotating Probes 
+
+
 
 #### <a name="9"></a>9. Collapse Rows  
 
