@@ -51,7 +51,7 @@ _You only need to use option **(a)** OR option **(b)** to get data into your R s
 
 #####(a) Load your data directly from a source into your R session (using GEOquery R library)
 
-Use getGEO() to get phenotype data from the entire experiment, and create your datMeta.  
+Use `getGEO()` to get phenotype data from the entire experiment, and create your datMeta.  
 
 ```
 gse <- getGEO("GSE20295", GSEMatrix =TRUE,getGPL=FALSE)
@@ -62,7 +62,7 @@ idx = which(datMeta$source_name_ch1 == "Postmortem brain prefrontal cortex")
 ```
 
 Create an index `idx` to later use in keeping only prefrontal cortex samples.  
-Next, use getGEOSuppFiles() to directly download .CEL.gz files onto your computer from the whole experiment.
+Next, use `getGEOSuppFiles()` to directly download .CEL.gz files onto your computer from the whole experiment.
 
 `getGEOSuppFiles("GSE20295")`
 
