@@ -250,12 +250,13 @@ So we choose to remove sample GSM506044 from our dataset.
 `datExpr = datExpr[,to_keep]`  
 `datMeta = datMeta[to_keep,]`  
 
+We check that our columns of datExpr match up with the rows of our datMeta (as a sanity check).  
+`dim(datExpr)`  
+`dim(datMeta)`  
+
 #### <a name="6"></a>6. QC on Normalized Data
 
 We now perform the same three QC tests as before on our normalized, batch corrected, and outlier removed dataset. 
-
-`dim(datExpr)`  
-`dim(datMeta)`  
 
 #####(a) Boxplot
 
