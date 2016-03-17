@@ -164,7 +164,7 @@ A histogram shows us the distribution of amount of expression for each probe wit
 
 #####(c) MDS Plot
 
-An MDS (Multi-Dimensional Scaling) plot uses principal coordinate analysis to find the two vectors that cover the most amount of variance in a dataset. It is a visual representation of how similar samples are in their expression. We just want to make sure that there isn't one sample way off by itself away from all of the other samples. Usually samples will cluster based on batch at this stage, which we verify later on in the analysis.
+An MDS (Multi-Dimensional Scaling) plot uses principal coordinate analysis to find the two vectors that capture the most amount of variance in a dataset. It is a visual representation of how similar samples are in their expression. We just want to make sure that there isn't one sample way off by itself away from all of the other samples. Usually samples will cluster based on batch at this stage, which we verify later on in the analysis.
 
 `mds = cmdscale(dist(t(datExpr)),eig=TRUE)`  
 `plot(mds$points,col=as.numeric(datMeta$Dx),pch=19)`  
@@ -176,8 +176,12 @@ An MDS (Multi-Dimensional Scaling) plot uses principal coordinate analysis to fi
 
 Normalization helps to remove experimental error from microarray experiments. [RMA (robust multichip average) normalization](http://www.ncbi.nlm.nih.gov/pubmed/12925520) is a tool designed specifically for Affymetrix arrays. It performs background correction, probe summarization, quantile normalization and log2 transformation. Background correction eliminates microarray 'noise', ie. removes the probes that bind to nothing but emit signal. Probe summarization takes the expression from each probe and summarizes it to its 'probe set' using median polishing. 
 
-`datExpr = rma(data.affy, background=T, normalize=T, verbose=T)`
+`datExpr = rma(data.affy, background=T, normalize=T, verbose=T)`  
 `datExpr = exprs(datExpr)`
+
+[Boxplot Post-Normalization Example](link to slide)
+[Histogram Post-Normalization Example](link to slide)
+[MDS Plot Post-Normalization Example](link to slide)
 
 #### <a name="4"></a>4. Batch Correction
 
