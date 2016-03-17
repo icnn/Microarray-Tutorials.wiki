@@ -6,6 +6,8 @@ Welcome to the Affymetrix Tutorial. This tutorial will guide you through a basic
 **(2)** Return to this page to go through the [annotated code](#code) along with accompanying [tutorial slides](#slides) to become acquainted with a typical Affymetrix microarray experiment  
 **(3)** Download Affymetrix.R to work through the tutorial directly on your own computer/server  
 **(4)** Use Affymetrix.R as a template for your own Affymetrix microarray experiment, and refer to the annotated code and tutorial slides as needed  
+
+This tutorial is a great place to start learning about Affymetrix microarray experiments. However, it was designed as a 'starting point' and not as an encyclopedia of all of the problems you might encounter in your experiment. After becoming comfortable with the basics discussed here, you should have the knowledge and skills to overcome your own roadblocks in experimentation. Please refer to the [Shared Features](https://github.com/icnn/Microarray-Tutorials/wiki/Shared-Features) page for a discussion of how to approach unforeseen problems that can (and will!) come up in your experiments.
 ***
 ## <a name="slides"></a>Tutorial Slides
 
@@ -86,7 +88,9 @@ Finally, check datMeta/datExpr ordering and reformat as necessary.
 `colnames(datMeta)[5:8] = c("Dx","Sex","Age","Region")`     
 `datMeta$Dx = as.factor(datMeta$Dx)`  
 
-Your datMeta and datExpr should look like this:[datMeta and datExpr Example](datExpr/datMeta example slide link)
+[datMeta and datExpr Example](datExpr/datMeta example slide link)  
+datMeta = (samples)x(covariates/phenotype information)  
+datExpr = (probes)x(samples)
 
 #####(b) Download your data to your local computer or server before loading it into your R session
 
@@ -127,7 +131,9 @@ Finally, check datMeta/datExpr ordering and reformat as necessary.
 `colnames(datMeta)[5:8] = c("Dx","Sex","Age","Region")`     
 `datMeta$Dx = as.factor(datMeta$Dx)`  
 
-Your datMeta and datExpr should look like this:[datMeta and datExpr Example](datExpr/datMeta example slide link)
+[datMeta and datExpr Example](datExpr/datMeta example slide link)  
+datMeta = (samples)x(covariates/phenotype information)  
+datExpr = (probes)x(samples)
 
 #### <a name="2"></a>2. QC on Raw Data  
 
@@ -198,7 +204,7 @@ Sequencing run batches usually contribute the most to variance within an Affymet
 [MDS Plot Post-Normalization by Batch Example](link to slide)  
 As can be seen in the MDS plot, the samples are clearly separating by batch at this stage.  
 
-We use [ComBat](http://www.ncbi.nlm.nih.gov/pubmed/16632515) from the [sva](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3307112/) R library to remove batch effects from our dataset.  It uses either parametric or non-parametric empirical Bayes frameworks for adjusting data for batch effects. We need to remove all singular batches before moving on, since batch effects cannot be properly measured (and consequently removed) from a single batch. From our `table(batch)` command, we can see that we have one singular batch, "09/04/03".
+We use [ComBat](http://www.ncbi.nlm.nih.gov/pubmed/16632515) from the [sva](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3307112/) R library to remove batch effects from our dataset.  It uses either parametric or non-parametric empirical Bayes frameworks for adjusting data for batch effects while protecting phenotypic effects (like those of Parkinson's disease). We need to remove all singular batches before moving on, since batch effects cannot be properly measured (and consequently removed) from a single batch. From our `table(batch)` command, we can see that we have one singular batch, "09/04/03".
 
 `to_remove = (datMeta$Batch == "09/04/03")`  
 `datExpr = datExpr[,!to_remove]`  
@@ -224,9 +230,9 @@ As can be seen in the MDS plots, ComBat effectively removes the variance due to 
 
 #### <a name="5"></a>5. Outlier Removal 
 
-Outliers can detract from 'true' phenotypic signal in a dataset. An outlier will commonly be a sample that doesn't have much variance in gene expression at all. We identify these outliers with network connectivity based statistics, and then remove these outliers from the data. This approach is especially effective when preparing data for a gene co-expression network experiment, which utilize tools such as Weighted Gene Co-Expression Network Analysis (WGCNA). 
+Outliers can detract from 'true' phenotypic signal in a dataset. An outlier will commonly be a sample that doesn't have much variance in gene expression at all. We identify these outliers with network connectivity based statistics, and then remove these outliers from the data. This approach is especially effective when preparing data for a gene co-expression network experiment, which utilize tools such as Weighted Gene Co-Expression Network Analysis (WGCNA). In fact, we use the [WGCNA](http://www.ncbi.nlm.nih.gov/pubmed/19114008) R library to extract connectivity data and determine our outliers.
 
-First, we plot do hierarchical clustering on our samples to visually identify potential outliers.  
+First, we do hierarchical clustering on our samples to visually identify potential outliers.  
 `colnames(datExpr)=datMeta$geo_accession`
 `tree = hclust(dist(t(datExpr)), method="average")`
 `plot(tree)`
@@ -282,9 +288,11 @@ The different sample lines should overlap much more strongly than before.
 [MDS Plot Finalized Dataset Example](link to slide)  
 The control and Parkinson's disease samples should clearly separate from each other. 
 
-#### <a name="7"></a>7. Covariate Analysis  
+If these three plots look similar to your raw data plots, or they simply do not follow the trends illustrated in the example plots above, then you will need to return to steps **(3) - (5)** to adjust your decisions (ie. remove other outliers or batches, choose to remove batch effects without protecting disease effects, etc.) and/or use alternative tools to try and draw out the phenotypic variance in your dataset. If that doesn't work, you might just have a poor dataset and you will need to either rerun your experiment or look for an alternate dataset to use. However, the steps we have gone through should work most of the time given a decently run Affymetrix microarray.   
 
-It’s important that all biological and technical covariates are not confounded by group/disease state. We don’t want the other factors (ie. sex, age) to be correlated with disease state (Dx). Thus, we want the p-value of the t-test (or F-test, if you have multiple disease states) of the coefficients predicting disease state from factors such as age, gender, batch, etc. to be _greater than_ 0.05. If this is not the case for one of your factors, then you will need to take steps to remove confounders. _This step of the analysis is discussed in more detail in [Shared Features](https://github.com/icnn/Microarray-Tutorials/wiki/Shared-Features)_.
+#### <a name=""></a>7. Covariate Analysis 
+
+We don’t want the other factors (ie. sex, age) to be correlated with disease state (Dx), since this will confound our analysis (we won't be able to tell the difference between covariate effects). Thus, we want the p-value of the t-test (or F-test, if you have multiple disease states) of the coefficients from a linear model predicting disease state from factors such as age, gender, batch, etc. to be _greater than_ 0.05. If this is not the case for one of your factors, then you will need to take steps to remove confounders. _This step of the analysis is discussed in more detail in [Shared Features](https://github.com/icnn/Microarray-Tutorials/wiki/Shared-Features)_.
 
 `par(mfrow=c(2,2))`  
 `par(mar=c(3,2,3,2))`  
@@ -294,21 +302,65 @@ It’s important that all biological and technical covariates are not confounded
 `    print(paste(i,"Character Graph",sep=" "))`  
 `    A = anova(lm(as.numeric(as.factor(datMeta[,i])) ~ datMeta$Dx)); p = A$"Pr(>F)"[1]`     
 `    plot(as.factor(datMeta[,i]) ~ datMeta$Dx, main=paste(colnames(datMeta)[i]," p=", signif(p,2)), ylab="", xlab="")`  
-`  }`  
-`  else{`  
+`  } else{`  
 `    print(paste(i,"Number Graph",sep=" "))`  
 `    A = anova(lm(as.numeric(datMeta[,i]) ~ datMeta$Dx)); p = A$"Pr(>F)"[1]`     
 `    plot(as.numeric(as.character(datMeta[,i])) ~ datMeta$Dx, main=paste(colnames(datMeta)[i]," p=", signif(p,2)),`   `ylab="", xlab="")`  
-`  }`  
-`}`
+`  } }`  
 
 [Covariate Plot Example](link to slide)  
 Lucky for us, we do not have any obvious confounds in our dataset.  
 
 #### <a name="8"></a>8. Annotating Probes 
 
+Our datExpr is still in the form of (probe sets)x(samples). We now need to match probe sets to genes. We use the [biomaRt](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC2649164/) R library to annotate probes with [ensembl](http://uswest.ensembl.org/index.html) gene IDs. We use the most recent genome build for this experiment, but you can choose to use older builds if you are attempting to compare your dataset to older datasets (which use the older builds). `f` and `a` below help us choose our filter (the microarray probe set IDs) and our attributes (our ensembl gene IDs and any other gene annotations we are interested in).
 
+`ensembl = useMart(biomart="ENSEMBL_MART_ENSEMBL",dataset="hsapiens_gene_ensembl",host="www.ensembl.org")`  
+`f = listFilters(ensembl)`  
+`a = listAttributes(ensembl)`  
+
+`identifier <- "affy_hg_u133a"`  
+`getinfo <- c("affy_hg_u133a", "ensembl_gene_id", "entrezgene", "external_gene_name")`  
+`geneDat <- getBM(attributes = getinfo, filters=identifier, values = rownames(datExpr),mart=ensembl)`  
+
+We choose `affy_hg_u133a` to identify probes because this was the microarray that was used for the experiment (which we could find on the original GEO experiment page [GSE20295](http://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE20295)).
+
+`idx = match(rownames(datExpr),geneDat$affy_hg_u133a)`  
+`geneDat = geneDat[idx,]`  
+`table(is.na(geneDat$ensembl_gene_id))`  
+
+We will lose some probe sets (2,233) that could not be matched to an ensembl gene ID.
+
+`to_keep = (is.na(geneDat$ensembl_gene_id) == FALSE)`  
+`geneDat = geneDat[to_keep,]`  
+`datExpr = datExpr[to_keep,]`  
+
+`dim(datExpr)`  
+`dim(geneDat)`
+
+[geneDat Example](insert slide here)  
+The geneDat object contains annotation information matching the original probe set IDs.
 
 #### <a name="9"></a>9. Collapse Rows  
+
+`table(duplicated(geneDat$affy_hg_u133a))`
+`table(duplicated(geneDat$ensembl_gene_id))`
+
+As you can see, many probe sets match the same ensembl gene. This step 'summarizes' all of the probe sets that match to the same ensembl gene, so that we will have unique ensembl genes for our rows of datExpr. Essentially, we are updating our Probe Summarization step from our prior RMA Normalization with the latest discoveries in genetics. We return to the [WGCNA](http://www.ncbi.nlm.nih.gov/pubmed/19114008) R library and use their `CollapseRows()` function to perform this step. You can choose how exactly to summarize probes, but the default setting works well in most cases. The default setting is to take the probe set with the maximum mean (across samples) as the final ensembl gene row for your datExpr. 
+
+`CR = collapseRows(datExpr, rowGroup = geneDat$ensembl_gene_id, rowID = geneDat$affy_hg_u133a)`  
+`datExpr = CR$datETcollapsed`  
+`idx = match(CR$group2row[,"selectedRowID"], geneDat$affy_hg_u133a)`  
+`geneDat = geneDat[idx,]`  
+`rownames(geneDat) = geneDat$ensembl_gene_id`  
+
+We are now done processing our data! Just double check that the dimensions match up for your 'dats' and save them for future use.
+
+`dim(datExpr)`  
+`dim(geneDat)`  
+`dim(datMeta)`  
+`write.csv(datExpr, file = "DatExpr.csv")`  
+`write.csv(datMeta, file = "DatMeta.csv")`  
+`write.csv(geneDat, file = "geneDat.csv")`  
 
 #### <a name="10"></a>10. Differential Expression Analysis  
