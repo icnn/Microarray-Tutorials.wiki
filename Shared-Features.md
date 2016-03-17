@@ -4,7 +4,7 @@ This page has information on:
 
 (1) Freely available microarray resources  
 (2) Normalization strategies and resources  
-(3) Experimental design and batch correction  
+(3) Experimental design and batch correction (including saving datasets frequently)
 (4) Outlier removal strategies and methods  
 (5) Quality control methods  
 (6) Steps for handling confounding variables  
