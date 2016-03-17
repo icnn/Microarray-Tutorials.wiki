@@ -364,3 +364,21 @@ We are now done processing our data! Just double check that the dimensions match
 `write.csv(geneDat, file = "geneDat.csv")`  
 
 #### <a name="10"></a>10. Differential Expression Analysis  
+
+We will use the [limma]() R library to calculate microarray differential expression. We simply construct a basic linear model and examine the coefficient (or coefficients, if you have multiple phenotypes of interest) relating to Disease State(s). For this example, we will be looking at the second coefficient, which indicates whether or not the sample has Parkinson's disease. _This process is better described in the [Shared Features](https://github.com/icnn/Microarray-Tutorials/wiki/Shared-Features) tutorial_.
+
+`datMeta$Sex=factor(datMeta$Sex,levels=c("M","F"))`  
+`mod = model.matrix(~datMeta$Dx+datMeta$Sex+as.numeric(datMeta$Age))`  
+`fit = lmFit(datExpr,mod)`  
+`fit = eBayes(fit)`  
+`tt = topTable(fit,coef = 2,n = Inf,genelist = geneDat)`  
+
+The `tt` data frame will contain information indicating which genes are differentially expressed between the Controls and the Parkinson's disease patients.
+
+`par(mfrow=c(1,1))`  
+`hist(tt$P.Value)`
+
+[P-value Histogram Example](link to slide)  
+
+It is good practice to make sure that the p-values are not evenly distributed. In an experiment with real differential expression, there will be more genes with p-values less than 0.05.
+
