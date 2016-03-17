@@ -39,9 +39,9 @@ For your Affymetrix experiment, you have two choices for getting your data into 
 **(a)**    You load your data directly from a source (such as [GEO](http://www.ncbi.nlm.nih.gov/geo/) or [ArrayExpress](https://www.ebi.ac.uk/arrayexpress/)) into your R session  
 **(b)**    You download your data to your local computer or server before loading it into your R session
  
-Option **(a)** can fully utilize tools such as the [GEOquery](http://www.ncbi.nlm.nih.gov/pubmed/17496320) R library. Specific sources often have R libraries for downloading microarray data directly into your R session. In the code tutorial, we use GEOquery for option (a).
+Option **(a)** can fully utilize tools such as the [GEOquery](http://www.ncbi.nlm.nih.gov/pubmed/17496320) R library. Specific sources often have R libraries for downloading microarray data directly into your R session. In the code tutorial, we use GEOquery for option **(a)**.
 
-Option **(b)** is more suitable if you are using data from your own experiment, OR you need to select specific parts of the entire dataset to analyze. Sometimes with large datasets (> 500 Mb) it is better to 'pre-filter', or only extract/download data that you need - in this experiment, we only want prefrontal cortex.
+Option **(b)** is more suitable if you are using data from your own experiment, OR you need to select specific parts of an entire dataset to analyze. Sometimes with large datasets (> 500 Mb) it is better to 'pre-filter', or only extract/download data that you need - in this experiment, we only want prefrontal cortex.
 
 _You only need to use option **(a)** OR option **(b)** to get data into your R session._
 
@@ -67,7 +67,7 @@ Use software such as [7-zip](http://www.7-zip.org/) to extract your new "GSE2029
 `datExpr = exprs(data.affy)`  
 `datMeta = datMeta[idx,]`   
 
-ReadAffy() will now create an affy object `data.affy` that only contains the prefrontal cortex samples that we are interested in. It is important for your affy object to only contain the samples you are investigating, since the normalization function rma() needs this affy object as input.
+ReadAffy() created an affy object `data.affy` that only contains the prefrontal cortex samples that we are interested in. It is important for your affy object to only contain the samples you are investigating, since the normalization function rma() needs this affy object as input.
 
 Finally, check datMeta/datExpr ordering and reformat as necessary.
 
@@ -85,6 +85,8 @@ Finally, check datMeta/datExpr ordering and reformat as necessary.
 `datMeta$characteristics_ch1.3 = gsub("brain region: ","",datMeta$characteristics_ch1.3)`    
 `colnames(datMeta)[5:8] = c("Dx","Sex","Age","Region")`     
 `datMeta$Dx = as.factor(datMeta$Dx)`  
+
+Your datMeta and datExpr should look like this:[datMeta and datExpr Example](datExpr/datMeta example slide link)
 
 #####(b) Download your data to your local computer or server before loading it into your R session
 
@@ -125,9 +127,57 @@ Finally, check datMeta/datExpr ordering and reformat as necessary.
 `colnames(datMeta)[5:8] = c("Dx","Sex","Age","Region")`     
 `datMeta$Dx = as.factor(datMeta$Dx)`  
 
+Your datMeta and datExpr should look like this:[datMeta and datExpr Example](datExpr/datMeta example slide link)
+
 #### <a name="2"></a>2. QC on Non-Normalized Data  
 
+Before normalizing our data, we want to take a look at the raw data to make sure that it looks OK. We do Quality Control (QC) tests to do this. First, we log2 normalize our data just for these tests (and check out the dimensions):
+
+`datExpr = log2(datExpr)`
+`dim(datExpr)`
+
+There are three simple and effective tests to do:
+
+**(a) Boxplot**    
+**(b) Histogram**    
+**(c) MDS Plot**    
+
+#####(a) Boxplot
+
+A boxplot gives us an idea of how much gene expression each sample has as a whole. We want to make sure that the means of the samples are generally in a line.
+
+`boxplot(datExpr,range=0, col = as.numeric(datMeta$Dx), xaxt='n', xlab = "Array", main = "Boxplot Pre-Normalization", ylab = "Intensity")`  
+`legend("topright",legend = levels(datMeta$Dx),fill = as.numeric(as.factor(levels(datMeta$Dx))))`  
+
+[Boxplot Example Pre-Normalization](link to boxplot slide)
+
+#####(b) Histogram
+
+A histogram shows us the distribution of amount of expression for each probe within a sample. The x-axis is the amount of expression, and the y-axis is what percentage of probes had this x-value of expression. Each line is a different sample. We want to make sure that the histograms of the samples are generally overlapping.
+
+`i=1`  
+`plot(density((datExpr[,i]),na.rm=T),col = as.numeric(datMeta$Dx[i]),main = "Hist of Log2 Exp", xlab="log2exp",xlim=c(4,16),ylim=c(0,0.5))`  
+`for(i in 2:29){lines(density((datExpr[,i]),na.rm=T), col = as.numeric(datMeta$Dx)[i],)}`  
+`legend("topright",legend = levels(datMeta$Dx),fill = as.numeric(as.factor(levels(datMeta$Dx))))`  
+
+[Histogram Example Pre-Normalization](link to histogram slide)
+
+#####(c) MDS Plot
+
+An MDS (Multi-Dimensional Scaling) plot uses principal coordinate analysis to find the two vectors that cover the most amount of variance in a dataset. It is a visual representation of how similar samples are in their expression. We just want to make sure that there isn't one sample way off by itself away from all of the other samples. Usually samples will cluster based on batch at this stage, which we verify later on in the analysis.
+
+`mds = cmdscale(dist(t(datExpr)),eig=TRUE)`  
+`plot(mds$points,col=as.numeric(datMeta$Dx),pch=19)`  
+`legend("topright",legend = levels(datMeta$Dx),fill = as.numeric(as.factor(levels(datMeta$Dx))))`  
+
+[MDS Example Pre-Normalization](link to mds slide)
+
 #### <a name="3"></a>3. Normalization 
+
+Normalization helps to remove experimental error from microarray experiments. [RMA (robust multichip average) normalization](http://www.ncbi.nlm.nih.gov/pubmed/12925520) is a tool designed specifically for Affymetrix arrays. It performs background correction, probe summarization, quantile normalization and log2 transformation. Background correction eliminates microarray 'noise', ie. removes the probes that bind to nothing but emit signal. Probe summarization takes the expression from each probe and summarizes it to its 'probe set' using median polishing. 
+
+`datExpr = rma(data.affy, background=T, normalize=T, verbose=T)`
+`datExpr = exprs(datExpr)`
 
 #### <a name="4"></a>4. Batch Correction
 
