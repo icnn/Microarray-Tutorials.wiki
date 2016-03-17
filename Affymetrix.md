@@ -235,7 +235,7 @@ First, we do hierarchical clustering on our samples to visually identify potenti
 `tree = hclust(dist(t(datExpr)), method="average")`
 `plot(tree)`
 
-[Sample Tree Example]([MDS Plot Post-ComBat Batch Example](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=14)  
+[Sample Tree Example](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=14)  
 Evidently, sample GSM506064 does not cluster with the other samples. Let's see if network statistics can confirm that this sample is an outlier.
 
 `normadj = (0.5 + 0.5*bicor(datExpr))^2`  
