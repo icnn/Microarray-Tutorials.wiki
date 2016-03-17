@@ -4,5 +4,5 @@ This wiki serves as a guide for learning how to process microarrays from a varie
 
 Here are the different platforms with tutorial guides:
 
-Affymetrix
-Illumina
+[Affymetrix](https://github.com/icnn/Microarray-Tutorials/wiki/Affymetrix)  
+[Illumina](https://github.com/icnn/Microarray-Tutorials/wiki/Illumina)
