@@ -133,14 +133,14 @@ Your datMeta and datExpr should look like this:[datMeta and datExpr Example](dat
 
 Before normalizing our data, we want to take a look at the raw data to make sure that it looks OK. We do Quality Control (QC) tests to do this. First, we log2 normalize our data just for these tests (and check out the dimensions):
 
-`datExpr = log2(datExpr)`
+`datExpr = log2(datExpr)`  
 `dim(datExpr)`
 
 There are three simple and effective tests to do:
 
-**(a) Boxplot**    
-**(b) Histogram**    
-**(c) MDS Plot**    
+(a) Boxplot    
+(b) Histogram    
+(c) MDS Plot    
 
 #####(a) Boxplot
 
@@ -179,8 +179,8 @@ Normalization helps to remove experimental error from microarray experiments. [R
 `datExpr = rma(data.affy, background=T, normalize=T, verbose=T)`  
 `datExpr = exprs(datExpr)`
 
-[Boxplot Post-Normalization Example](link to slide)
-[Histogram Post-Normalization Example](link to slide)
+[Boxplot Post-Normalization Example](link to slide)  
+[Histogram Post-Normalization Example](link to slide)  
 [MDS Plot Post-Normalization Example](link to slide)
 
 #### <a name="4"></a>4. Batch Correction
