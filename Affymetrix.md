@@ -185,10 +185,6 @@ Normalization helps to remove experimental error from microarray experiments. [R
 `datExpr = rma(data.affy, background=T, normalize=T, verbose=T)`  
 `datExpr = exprs(datExpr)`
 
-[Boxplot Post-Normalization Example](link to slide)  
-[Histogram Post-Normalization Example](link to slide)  
-[MDS Plot Post-Normalization Example](link to slide)
-
 #### <a name="4"></a>4. Batch Correction
 
 Sequencing run batches usually contribute the most to variance within an Affymetrix microarray dataset. It is important to remove the 'batch effects' before analyzing the dataset for phenotypic differences. First, we extract batch information (the sequencing run date) from our affy object.
