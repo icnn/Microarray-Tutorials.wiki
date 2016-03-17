@@ -265,7 +265,7 @@ We now perform the same three QC tests as before on our normalized, batch correc
 `boxplot(datExpr,range=0, col = as.numeric(datMeta$Dx), xaxt='n', xlab = "Array", main = "Boxplot Normalized", ylab = "Intensity")`
 `legend("topright",legend = levels(datMeta$Dx),fill = as.numeric(as.factor(levels(datMeta$Dx))))`
 
-[Boxplot Finalized Dataset Example]([MDS Plot Post-ComBat Batch Example](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=16)   
+[Boxplot Finalized Dataset Example](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=16)     
 The medians/means of the samples should be about the same.
 
 #####(b) Histogram
