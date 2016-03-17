@@ -53,11 +53,13 @@ _You only need to use option **(a)** OR option **(b)** to get data into your R s
 
 Use getGEO() to get phenotype data from the entire experiment, and create your datMeta.  
 
-`gse <- getGEO("GSE20295", GSEMatrix =TRUE,getGPL=FALSE)` 
-`datMeta = pData(gse[[1]])`  
-`rownames(datMeta) = datMeta[,2]`  
-`datMeta$title = gsub(" ","_",datMeta$title)`    
-`idx = which(datMeta$source_name_ch1 == "Postmortem brain prefrontal cortex")`  
+```
+gse <- getGEO("GSE20295", GSEMatrix =TRUE,getGPL=FALSE)
+datMeta = pData(gse[[1]])  
+rownames(datMeta) = datMeta[,2]
+datMeta$title = gsub(" ","_",datMeta$title)
+idx = which(datMeta$source_name_ch1 == "Postmortem brain prefrontal cortex")
+```
 
 Create an index `idx` to later use in keeping only prefrontal cortex samples.  
 Next, use getGEOSuppFiles() to directly download .CEL.gz files onto your computer from the whole experiment.
