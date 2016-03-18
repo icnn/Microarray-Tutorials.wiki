@@ -396,7 +396,7 @@ table(duplicated(geneDat$affy_hg_u133a))
 table(duplicated(geneDat$ensembl_gene_id))
 ```
 
-As you can see, many probe sets match the same ensembl gene. This step 'summarizes' all of the probe sets that match to the same ensembl gene, so that we will have unique ensembl genes for our rows of datExpr. Essentially, we are updating our Probe Summarization step from our prior RMA Normalization with the latest discoveries in genetics. We return to the [WGCNA](http://www.ncbi.nlm.nih.gov/pubmed/19114008) R library and use their `CollapseRows()` function to perform this step. You can choose how exactly to summarize probes, but the default setting works well in most cases. The default setting is to take the probe set with the maximum mean (across samples) as the final ensembl gene row for your datExpr. 
+It is clear from the output of these two commands that many probe sets match the same ensembl gene. This step 'summarizes' all of the probe sets that match to the same ensembl gene, so that we will have unique ensembl genes for our rows of datExpr. Essentially, we are updating our Probe Summarization step from our prior RMA Normalization with the latest discoveries in genetics. We return to the [WGCNA](http://www.ncbi.nlm.nih.gov/pubmed/19114008) R library and use their `CollapseRows()` function to perform this step. You can choose how exactly to summarize probes, but the default setting works well in most cases. The default setting is to take the probe set with the maximum mean (across samples) as the final ensembl gene row for your datExpr. 
 
 ```R
 CR = collapseRows(datExpr, rowGroup = geneDat$ensembl_gene_id, rowID = geneDat$affy_hg_u133a)  
