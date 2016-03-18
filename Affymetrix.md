@@ -36,7 +36,7 @@ Here are the steps for a basic Affymetrix microarray experiment:
 
 For this tutorial we will be using data from GEO, experiment [GSE20295](http://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE20295). This is a Parkinson's disease multi-region brain study done with human post-mortem brain tissue. In the tutorial, we will only be looking at the prefrontal cortex.
 
-It is key to download the [affy](http://www.ncbi.nlm.nih.gov/pubmed/14960456) R library for your Affymetrix experiment, since it contains functions for reading the raw data into your R session (ReadAffy) and normalization of Affymetrix arrays (rma).
+We will need the [affy](http://www.ncbi.nlm.nih.gov/pubmed/14960456) R library for your Affymetrix experiment, since it contains functions for reading the raw data into your R session (ReadAffy) and normalization of Affymetrix arrays (rma).
 
 For your Affymetrix experiment, you have two choices for getting your data into your R session:    
 
@@ -277,7 +277,7 @@ table(to_keep)
 colnames(datExpr)[!to_keep]
 ```
 
-Network analysis indicates that sample GSM506044 is an outlier in our dataset, which disagrees with the hierarchical clustering tree. This is OK though, since the connectivity measure is much more indicative of a sample that does not contribute to the group _variance_. The hierarchical clustering measure is more indicative of _similarity_ in expression, which is not as important to a microarray experiment as variance across phenotypes.
+Network analysis indicates that sample GSM506044 is an outlier in our dataset (because it has a connectivity z-score greater than the absolute value of two). Even though this sample was not directly implicated in our hierarchical clustering tree, we rely on this connectivity analysis to determine outliers since the connectivity measure is much more indicative of a sample that does not contribute to the group _variance_. The hierarchical clustering measure is more indicative of _similarity_ in expression, which is not as important to a microarray experiment as variance across phenotypes.
 
 So we choose to remove sample GSM506044 from our dataset.  
 ```R
@@ -372,7 +372,7 @@ We choose `affy_hg_u133a` to identify probes because this was the microarray tha
 ```R
 idx = match(rownames(datExpr),geneDat$affy_hg_u133a)  
 geneDat = geneDat[idx,]  
-table(is.na(geneDat$ensembl_gene_id))  
+table(is.na(geneDat$ensembl_gene_id))  ## Output: FALSE - 20050 , TRUE - 2233
 ```
 
 We will lose some probe sets (2,233) that could not be matched to an ensembl gene ID.
@@ -392,8 +392,8 @@ The geneDat object contains annotation information matching the original probe s
 #### <a name="9"></a>9. Collapse Rows  
 
 ```R
-table(duplicated(geneDat$affy_hg_u133a))
-table(duplicated(geneDat$ensembl_gene_id))
+table(duplicated(geneDat$affy_hg_u133a))     ## Output: FALSE - 20050
+table(duplicated(geneDat$ensembl_gene_id))   ## Output: FALSE - 13263, TRUE - 6787
 ```
 
 It is clear from the output of these two commands that many probe sets match the same ensembl gene. This step 'summarizes' all of the probe sets that match to the same ensembl gene, so that we will have unique ensembl genes for our rows of datExpr. Essentially, we are updating our Probe Summarization step from our prior RMA Normalization with the latest discoveries in genetics. We return to the [WGCNA](http://www.ncbi.nlm.nih.gov/pubmed/19114008) R library and use their `CollapseRows()` function to perform this step. You can choose how exactly to summarize probes, but the default setting works well in most cases. The default setting is to take the probe set with the maximum mean (across samples) as the final ensembl gene row for your datExpr. 
