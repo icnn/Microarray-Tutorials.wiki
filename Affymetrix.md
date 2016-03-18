@@ -330,7 +330,7 @@ The control and Parkinson's disease samples should clearly separate from each ot
 
 If these three plots look similar to your raw data plots, or they simply do not follow the trends illustrated in the example plots above, then you will need to return to steps **(3) - (5)** to adjust your decisions (ie. remove other outliers or batches, choose to remove batch effects without protecting disease effects, etc.) and/or use alternative tools to try and draw out the phenotypic variance in your dataset. If that doesn't work, you might just have a poor dataset and you will need to either rerun your experiment or look for an alternate dataset to use. However, the steps we have gone through should work most of the time given a decently run Affymetrix microarray.   
 
-#### <a name=""></a>7. Covariate Analysis 
+#### <a name="7"></a>7. Covariate Analysis 
 
 We don’t want the other factors (ie. sex, age) to be correlated with disease state (Dx), since this will confound our analysis (we won't be able to tell the difference between covariate effects). Thus, we want the p-value of the t-test (or F-test, if you have multiple disease states) of the coefficients from a linear model predicting disease state from factors such as age, gender, batch, etc. to be _greater than_ 0.05. If this is not the case for one of your factors, then you will need to take steps to remove confounders. _This step of the analysis is discussed in more detail in [Shared Features](https://github.com/icnn/Microarray-Tutorials/wiki/Shared-Features)_.
 
