@@ -13,7 +13,7 @@ This tutorial is a great place to start learning about Affymetrix microarray exp
 
 Here is the link to the full presentation: [Affymetrix Tutorial Slides](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial)
 
-As you work through the **Annotated Code**, look at these slides to see examples of the figures produced during the different processing steps.
+As you work through the annotated code, look at these slides to see examples of the figures produced during the different processing steps.
 ***
 ## <a name="code"></a>Annotated Code
 
