@@ -94,10 +94,7 @@ datMeta$characteristics_ch1.3 = gsub("brain region: ","",datMeta$characteristics
 colnames(datMeta)[5:8] = c("Dx","Sex","Age","Region")     
 datMeta$Dx = as.factor(datMeta$Dx)  
 ```
-
-[datMeta and datExpr Example](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=3)  
-datMeta = (samples)x(covariates/phenotype information)  
-datExpr = (probes)x(samples)
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/datExpr.JPG" width="450"><img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/datMeta.JPG" width="500">
 
 #####(b) Download your data to your local computer or server before loading it into your R session
 
@@ -439,4 +436,3 @@ hist(tt$P.Value)
 [P-value Histogram Example](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=24)  
 
 It is good practice to make sure that the p-values are not evenly distributed. In an experiment with real differential expression, there will be more genes with p-values less than 0.05.
-
