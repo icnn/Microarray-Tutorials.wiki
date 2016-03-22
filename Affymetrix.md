@@ -95,9 +95,9 @@ colnames(datMeta)[5:8] = c("Dx","Sex","Age","Region")
 datMeta$Dx = as.factor(datMeta$Dx)  
 ```
 
-[datMeta and datExpr Example](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=3)  
-datMeta = (samples)x(covariates/phenotype information)  
-datExpr = (probes)x(samples)
+[datMeta and datExpr Example](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=3)    
+datMeta = (samples)x(covariates/phenotype information)    
+datExpr = (probes)x(samples)    
 <img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/datExpr.JPG" width="300"><img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/datMeta.JPG" width="300">
 
 #####(b) Download your data to your local computer or server before loading it into your R session
