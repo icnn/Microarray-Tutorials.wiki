@@ -400,7 +400,7 @@ dim(geneDat)
 ```
 
 [geneDat Example](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=22)   
-<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/geneDat%20(2).jpg" width="500">   
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/geneDat_final%20(2).jpg" width="400">   
 The geneDat object contains annotation information matching the original probe set IDs.
 
 #### <a name="9"></a>9. Collapse Rows  
