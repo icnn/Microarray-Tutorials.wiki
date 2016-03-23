@@ -98,7 +98,7 @@ datMeta$Dx = as.factor(datMeta$Dx)
 [datMeta and datExpr Example](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=3)    
 datMeta = (samples)x(covariates/phenotype information)    
 datExpr = (probes)x(samples)   
-<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/datExpr%20(2).jpg" width="300"><img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/datMeta.PNG" width = "300">
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/datExpr%20(2).jpg" width="300"><img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/datMeta.PNG" width = "400">
 
 #####(b) Download your data to your local computer or server before loading it into your R session
 
