@@ -97,8 +97,8 @@ datMeta$Dx = as.factor(datMeta$Dx)
 
 [datMeta and datExpr Example](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=3)    
 datMeta = (samples)x(covariates/phenotype information)    
-datExpr = (probes)x(samples)    
-<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/datExpr.JPG" width="300"><img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/datMeta.JPG" width="300">
+datExpr = (probes)x(samples)   
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/datExpr%20(2).jpg" width="400"><img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/datMeta.PNG" width = "500">
 
 #####(b) Download your data to your local computer or server before loading it into your R session
 
@@ -147,8 +147,8 @@ datMeta$Dx = as.factor(datMeta$Dx)
 
 [datMeta and datExpr Example](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=3)  
 datMeta = (samples)x(covariates/phenotype information)  
-datExpr = (probes)x(samples)
-
+datExpr = (probes)x(samples)    
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/datExpr%20(2).jpg" width="400"><img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/datMeta.PNG" width = "500">
 #### <a name="2"></a>2. QC on Raw Data  
 
 Before normalizing our data, we want to take a look at the raw data to make sure that it looks OK. We do Quality Control (QC) tests to do this. First, we log2 normalize our data just for these tests (and check out the dimensions):
@@ -173,7 +173,8 @@ boxplot(datExpr,range=0, col = as.numeric(datMeta$Dx), xaxt='n', xlab = "Array",
 legend("topright",legend = levels(datMeta$Dx),fill = as.numeric(as.factor(levels(datMeta$Dx))))  
 ```
 
-[Boxplot Example Pre-Normalization](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=6)
+[Boxplot Example Pre-Normalization](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=6)   
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/PreNorm_BP.PNG" width="500">   
 
 #####(b) Histogram
 
@@ -186,7 +187,8 @@ for(i in 2:29){lines(density((datExpr[,i]),na.rm=T), col = as.numeric(datMeta$Dx
 legend("topright",legend = levels(datMeta$Dx),fill = as.numeric(as.factor(levels(datMeta$Dx))))  
 ```
 
-[Histogram Example Pre-Normalization](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=7)
+[Histogram Example Pre-Normalization](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=7)   
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/PreNorm_Hist.PNG" width="500">
 
 #####(c) MDS Plot
 
@@ -198,7 +200,8 @@ plot(mds$points,col=as.numeric(datMeta$Dx),pch=19)
 legend("topright",legend = levels(datMeta$Dx),fill = as.numeric(as.factor(levels(datMeta$Dx))))
 ```  
 
-[MDS Example Pre-Normalization](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=8)
+[MDS Example Pre-Normalization](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=8)   
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/PreNorm_MDS.PNG" width="500">
 
 #### <a name="3"></a>3. Normalization 
 
@@ -223,7 +226,9 @@ plot(mds$points,col=as.numeric(datMeta$Batch),pch=19)
 legend("topright",legend = levels(datMeta$Batch),fill = as.numeric(as.factor(levels(datMeta$Batch))))  
 ```
 
-[MDS Plot Post-Normalization by Batch Example](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=10)  
+[MDS Plot Post-Normalization by Batch Example](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=10)   
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/PreCB_Batch.PNG" width="500">   
+
 As can be seen in the MDS plot, the samples are clearly separating by batch at this stage.  
 
 We use [ComBat](http://www.ncbi.nlm.nih.gov/pubmed/16632515) from the [sva](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3307112/) R library to remove batch effects from our dataset.  It uses either parametric or non-parametric empirical Bayes frameworks for adjusting data for batch effects while protecting phenotypic effects (like those of Parkinson's disease). We need to remove all singular batches before moving on, since batch effects cannot be properly measured (and consequently removed) from a single batch. From our `table(batch)` command, we can see that we have one singular batch, "09/04/03".
@@ -251,7 +256,9 @@ legend("topright",legend = levels(datMeta$Batch),fill = as.numeric(as.factor(lev
 ```
 
 [MDS Plot Post-ComBat Batch Example](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=11)   
-[MDS Plot Post-ComBat Dx Example](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=12)    
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/PostCB_Batch.PNG" width="500">      
+[MDS Plot Post-ComBat Dx Example](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=12)  
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/PostCB_Dx.PNG" width="500">       
 As can be seen in the MDS plots, ComBat effectively removes the variance due to batch from our dataset, which allows the variance due to phenotype (Control v. Parkinson's Disease) to come to the forefront.
 
 #### <a name="5"></a>5. Outlier Removal 
@@ -266,6 +273,7 @@ plot(tree)
 ```
 
 [Sample Tree Example](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=14)  
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/SampleTree.PNG" width="500">      
 Evidently, sample GSM506064 does not cluster with the other samples. Let's see if network statistics can confirm that this sample is an outlier.
 
 ```R
@@ -303,7 +311,8 @@ boxplot(datExpr,range=0, col = as.numeric(datMeta$Dx), xaxt='n', xlab = "Array",
 legend("topright",legend = levels(datMeta$Dx),fill = as.numeric(as.factor(levels(datMeta$Dx))))
 ```
 
-[Boxplot Finalized Dataset Example](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=16)     
+[Boxplot Finalized Dataset Example](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=16)    
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/PostNorm_BP.PNG" width="500">   
 The medians/means of the samples should be about the same.
 
 #####(b) Histogram
@@ -316,6 +325,7 @@ legend("topright",legend = levels(datMeta$Dx),fill = as.numeric(as.factor(levels
 ```
 
 [Histogram Finalized Dataset Example](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=17)  
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/PostNorm_Hist.PNG" width="500">   
 The different sample lines should overlap much more strongly than before. 
 
 #####(c) MDS Plot
@@ -327,6 +337,7 @@ legend("topright",legend = levels(datMeta$Dx),fill = as.numeric(as.factor(levels
 ```
 
 [MDS Plot Finalized Dataset Example](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=18)  
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/PostNorm_MDS.PNG" width="500">   
 The control and Parkinson's disease samples should clearly separate from each other. 
 
 If these three plots look similar to your raw data plots, or they simply do not follow the trends illustrated in the example plots above, then you will need to return to steps **(3) - (5)** to adjust your decisions (ie. remove other outliers or batches, choose to remove batch effects without protecting disease effects, etc.) and/or use alternative tools to try and draw out the phenotypic variance in your dataset. If that doesn't work, you might just have a poor dataset and you will need to either rerun your experiment or look for an alternate dataset to use. However, the steps we have gone through should work most of the time given a decently run Affymetrix microarray.   
@@ -352,6 +363,7 @@ for(i in c(6,7,9)){
 ```
 
 [Covariate Plot Example](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=20)  
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/Covariates.PNG" width="500">   
 Lucky for us, we do not have any obvious confounds in our dataset.  
 
 #### <a name="8"></a>8. Annotating Probes 
@@ -387,7 +399,8 @@ dim(datExpr)
 dim(geneDat)
 ```
 
-[geneDat Example](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=22)  
+[geneDat Example](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=22)   
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/geneDat%20(2).jpg" width="500">   
 The geneDat object contains annotation information matching the original probe set IDs.
 
 #### <a name="9"></a>9. Collapse Rows  
@@ -438,5 +451,5 @@ hist(tt$P.Value)
 ```
 
 [P-value Histogram Example](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=24)  
-
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/pValue.PNG" width="500">   
 It is good practice to make sure that the p-values are not evenly distributed. In an experiment with real differential expression, there will be more genes with p-values less than 0.05.
