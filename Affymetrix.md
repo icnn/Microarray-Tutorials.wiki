@@ -98,7 +98,7 @@ datMeta$Dx = as.factor(datMeta$Dx)
 [datMeta and datExpr Example](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=3)    
 datMeta = (samples)x(covariates/phenotype information)    
 datExpr = (probes)x(samples)   
-<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/datExpr%20(2).jpg" width="300"><img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/datMeta.PNG" width = "400">
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/datExpr%20(2).jpg" width="300"><img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/datMeta%20(2).jpg" width = "400">
 
 #####(b) Download your data to your local computer or server before loading it into your R session
 
@@ -148,7 +148,7 @@ datMeta$Dx = as.factor(datMeta$Dx)
 [datMeta and datExpr Example](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=3)  
 datMeta = (samples)x(covariates/phenotype information)  
 datExpr = (probes)x(samples)    
-<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/datExpr%20(2).jpg" width="300"><img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/datMeta.PNG" width = "400">
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/datExpr%20(2).jpg" width="300"><img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/datMeta%20(2).jpg" width = "400">
 #### <a name="2"></a>2. QC on Raw Data  
 
 Before normalizing our data, we want to take a look at the raw data to make sure that it looks OK. We do Quality Control (QC) tests to do this. First, we log2 normalize our data just for these tests (and check out the dimensions):
