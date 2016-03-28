@@ -344,7 +344,7 @@ If these three plots look similar to your raw data plots, or they simply do not 
 
 #### <a name="7"></a>7. Covariate Analysis 
 
-We don’t want the other factors (ie. sex, age) to be correlated with disease state (Dx), since this will confound our analysis (we won't be able to tell the difference between covariate effects). Thus, we want the p-value of the t-test (or F-test, if you have multiple disease states) of the coefficients from a linear model predicting disease state from factors such as age, gender, batch, etc. to be _greater than_ 0.05. If this is not the case for one of your factors, then you will need to take steps to remove confounders. _This step of the analysis is discussed in more detail in [Shared Features](https://github.com/icnn/Microarray-Tutorials/wiki/Shared-Features)_.
+We don’t want the other factors (ie. sex, age) to be correlated with disease state (Dx), since this will confound our analysis (we won't be able to tell the difference between covariate effects). Thus, we want the p-value of the t-test (or ANOVA F-test, if you have multiple disease states) of the coefficients from a linear model predicting factors such as age, gender, batch, etc. from disease state to be _greater than_ 0.05. If this is not the case for one of your factors, then you will need to take steps to remove confounders. _This step of the analysis is discussed in more detail in [Shared Features](https://github.com/icnn/Microarray-Tutorials/wiki/Shared-Features)_.
 
 ```R
 par(mfrow=c(2,2))  
