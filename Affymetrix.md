@@ -308,7 +308,7 @@ colnames(exprs(datAll))[!to_keep]
 ```
 
 [Outliers Plot Example](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=15)    
-<img src="https://github.com/icnn/MicroarrayTutorials/blob/master/Affymetrix_Slides/Outlier%20Plot.png" width="500">     
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/Outlier%20Plot.png" width="500">     
 
 Network analysis indicates that sample GSM506044 is an outlier in our dataset (because it has a connectivity z-score greater than the absolute value of two). Even though this sample was not directly implicated in our hierarchical clustering tree, we rely on this connectivity analysis to determine outliers since the connectivity measure is much more indicative of a sample that does not contribute to the group _variance_. The hierarchical clustering measure is more indicative of _similarity_ in expression, which is not as important to a microarray experiment as variance across phenotypes.
 
