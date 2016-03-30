@@ -236,7 +236,7 @@ legend("topright",legend = levels(datMeta$Batch),fill = as.numeric(as.factor(lev
 
 As can be seen in the MDS plot, the samples are clearly separating by batch at this stage.  
 
-Next, create a `datAll` [expression set object](https://bioconductor.org/packages/3.3/bioc/vignettes/Biobase/inst/doc/ExpressionSetIntroduction.pdf) which stores both datMeta and datExpr (see _Shared Features_ for more information on expression set objects). This object will be useful going forward when we need to remove samples from our analysis.
+Next, create a `datAll` [expression set object](https://bioconductor.org/packages/3.3/bioc/vignettes/Biobase/inst/doc/ExpressionSetIntroduction.pdf) which stores both datMeta and datExpr. This object will be useful going forward when we need to remove samples from our analysis. _See [Shared Features](https://github.com/icnn/Microarray-Tutorials/wiki/Shared-Features) for more information._
 
 ```R
 datMeta_proc <- new("AnnotatedDataFrame",data=datMeta)
