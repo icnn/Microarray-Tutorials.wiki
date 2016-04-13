@@ -192,7 +192,7 @@ print(p)
 dev.off()
 ```
 
-<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Illumina/histogram_log2.svg" width = "500">
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Illumina/histogram_log2.png" width = "500">
 
 ##### (c) MDS plot
 An MDS (Multi-Dimensional Scaling) plot uses principal coordinate analysis to find the two vectors that capture the most amount of variance in a dataset. It is a visual representation of how similar samples are in their expression. We want to make sure that there isn't one sample way off by itself away from all of the other samples. Usually samples will cluster based on batch at this stage, which we verify later on in the analysis.  However, in large samples clustering of any kind will be difficult to see and does not indicate any problem with the data.
