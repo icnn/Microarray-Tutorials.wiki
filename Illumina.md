@@ -401,8 +401,8 @@ dev.off()
 ```
 
 <img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Illumina/age_boxplot.png" width = "500">
-<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Illumina/sex_boxplot.png" width = "500">
-<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Illumina/batch_boxplot.png" width = "500">
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Illumina/sex_barplot.png" width = "500">
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Illumina/batch_barplot.png" width = "500">
 
 #### <a name="8"></a>8. Collapse Rows
 Many probes are duplicates for the same genes.  We want to collapse our dataset down so that it we only have one probe per gene.  This will simplify downstream analyses where duplicate genes may cause problems.  The `collapseRows()` function from the WGCNA package can be used to do this very efficiently.  You can choose how exactly to summarize probes, but the default setting works well in most cases. The default setting is to take the probe set with the maximum mean (across samples) as the final ensembl gene row for your datExpr.  
