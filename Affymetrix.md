@@ -1,4 +1,4 @@
-##Introduction and Instructions
+## Introduction and Instructions
 
 Welcome to the Affymetrix Tutorial. This tutorial will guide you through a basic Affymetrix experiment using freely available Affymetrix microarray data from [Gene Expression Omnibus (GEO)](http://www.ncbi.nlm.nih.gov/geo/). Below is the recommended progression for advancing through this tutorial:
 
@@ -8,16 +8,17 @@ Welcome to the Affymetrix Tutorial. This tutorial will guide you through a basic
 **(4)** Use Affymetrix.R as a template for your own Affymetrix microarray experiment, and refer to the annotated code and tutorial slides as needed  
 
 This tutorial is a great place to start learning about Affymetrix microarray experiments. However, it was designed as a 'starting point' and not as an encyclopedia of all of the problems you might encounter in your experiment. After becoming comfortable with the basics discussed here, you should have the knowledge and skills to overcome your own roadblocks in experimentation. Please refer to the [Shared Features](https://github.com/icnn/Microarray-Tutorials/wiki/Shared-Features) page for a discussion of how to approach unforeseen problems that can (and will!) come up in your experiments.
-***
+
+******
 ## <a name="slides"></a>Tutorial Slides
 
 Here is the link to the full presentation: [Affymetrix Tutorial Slides](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial)
 
 As you work through the annotated code, look at these slides to see examples of the figures produced during the different processing steps.
-***
+******
 ## <a name="code"></a>Annotated Code
 
-####Experiment Progression
+#### Experiment Progression
 
 Here are the steps for a basic Affymetrix microarray experiment:  
 
@@ -49,7 +50,7 @@ Option **(b)** is more suitable if you are using data from your own experiment, 
 
 _You only need to use option **(a)** OR option **(b)** to get data into your R session._
 
-#####(a) Load your data directly from a source into your R session (using GEOquery R library)
+##### (a) Load your data directly from a source into your R session (using GEOquery R library)
 
 Use `getGEO()` to get phenotype data from the entire experiment, and create your datMeta.  
 
@@ -100,7 +101,7 @@ datMeta = (samples)x(covariates/phenotype information)
 datExpr = (probes)x(samples)   
 <img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/datExpr%20(2).jpg" width="350"><img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/datMeta%20(2).jpg" width = "350">
 
-#####(b) Download your data to your local computer or server before loading it into your R session
+##### (b) Download your data to your local computer or server before loading it into your R session
 
 Use `getGEO()` to get phenotype data from the entire experiment, and create your datMeta.  
 
@@ -165,7 +166,7 @@ There are three simple and effective tests to do:
 (b) Histogram    
 (c) MDS Plot    
 
-#####(a) Boxplot
+##### (a) Boxplot
 
 A boxplot gives us an idea of how much gene expression each sample has as a whole. We want to make sure that the means of the samples are generally in a line.
 
@@ -177,7 +178,7 @@ legend("topright",legend = levels(datMeta$Dx),fill = as.numeric(as.factor(levels
 [Boxplot Example Pre-Normalization](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=6)   
 <img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/PreNorm_BP.PNG" width="500">   
 
-#####(b) Histogram
+##### (b) Histogram
 
 A histogram shows us the distribution of amount of expression for each probe within a sample. The x-axis is the amount of expression, and the y-axis is what percentage of probes had this x-value of expression. Each line is a different sample. We want to make sure that the histograms of the samples are generally overlapping.
 
@@ -194,7 +195,7 @@ legend("topright",legend = levels(datMeta$Dx),fill = as.numeric(as.factor(levels
 [Histogram Example Pre-Normalization](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=7)   
 <img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/PreNorm_Hist.PNG" width="500">
 
-#####(c) MDS Plot
+##### (c) MDS Plot
 
 An MDS (Multi-Dimensional Scaling) plot uses principal coordinate analysis to find the two vectors that capture the most amount of variance in a dataset. It is a visual representation of how similar samples are in their expression. We just want to make sure that there isn't one sample way off by itself away from all of the other samples. Usually samples will cluster based on batch at this stage, which we verify later on in the analysis.
 
@@ -320,7 +321,7 @@ datAll <- datAll[,to_keep]
 
 We now perform the same three QC tests as before on our normalized, batch corrected, and outlier removed dataset. 
 
-#####(a) Boxplot
+##### (a) Boxplot
 
 ```R
 boxplot(exprs(datAll),range=0, col = as.numeric(pData(datAll)$Dx), xaxt='n', xlab = "Array", main = "Boxplot", ylab = "Intensity")  
@@ -331,7 +332,7 @@ legend("topright",legend = levels(pData(datAll)$Dx),fill = as.numeric(as.factor(
 <img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/PostNorm_BP.PNG" width="500">   
 The medians/means of the samples should be about the same.
 
-#####(b) Histogram
+##### (b) Histogram
 
 ```R
 i=1 
@@ -347,7 +348,7 @@ legend("topright",legend = levels(pData(datAll)$Dx),fill = as.numeric(as.factor(
 <img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/PostNorm_Hist.PNG" width="500">   
 The different sample lines should overlap much more strongly than before. 
 
-#####(c) MDS Plot
+##### (c) MDS Plot
 
 ```R
 mds = cmdscale(dist(t(exprs(datAll))),eig=TRUE)
@@ -471,5 +472,6 @@ hist(tt$P.Value)
 ```
 
 [P-value Histogram Example](https://speakerdeck.com/icnn/affymetrix-microarray-tutorial?slide=25)  
-<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/pValue.PNG" width="500">   
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Affymetrix_Slides/pValue.PNG" width="500"/>   
+
 It is good practice to make sure that the p-values are not evenly distributed. In an experiment with real differential expression, there will be more genes with p-values less than 0.05.
