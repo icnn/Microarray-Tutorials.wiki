@@ -178,7 +178,7 @@ p <- p + ggtitle("Log2 normalized signal intensity") #+ ylab("Intensity") + xlab
 p <- p + theme(legend.position = "none", panel.grid.major = element_blank(), panel.grid.minor = element_blank())
 ggsave(filename = "boxplot_normalized.jpg", plot = p, width = 15 , height = 8)
 ```
-<img src="https://github.com/icnn/Microarray-Tutorials/blog/master/Illumina/boxplot_normalized.jpg" width = "500">
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Illumina/boxplot_normalized.jpg" width = "500">
 
 ##### (b) Histogram
 A histogram shows us the distribution of amount of expression for each probe within a sample. The x-axis is the amount of expression, and the y-axis is what percentage of probes had this x-value of expression. Each line is a different sample. We want to make sure that the histograms of the samples are generally overlapping.  We also expect the histogram to be right skewed, with most probes have fairly low expression and a small number with very high expression.
@@ -192,7 +192,7 @@ print(p)
 dev.off()
 ```
 
-<img src="https://github.com/icnn/Microarray-Tutorials/blog/master/Illumina/histogram_log2.pdf" width = "500">
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Illumina/histogram_log2.pdf" width = "500">
 
 ##### (c) MDS plot
 An MDS (Multi-Dimensional Scaling) plot uses principal coordinate analysis to find the two vectors that capture the most amount of variance in a dataset. It is a visual representation of how similar samples are in their expression. We want to make sure that there isn't one sample way off by itself away from all of the other samples. Usually samples will cluster based on batch at this stage, which we verify later on in the analysis.  However, in large samples clustering of any kind will be difficult to see and does not indicate any problem with the data.
@@ -209,7 +209,7 @@ print(p)
 dev.off()
 ```
 
-<img src="https://github.com/icnn/Microarray-Tutorials/blog/master/Illumina/mds_diagnosis.pdf" width = "500">
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Illumina/mds_diagnosis.pdf" width = "500">
 
 #### <a name="3"></a>3. Normalization
 Since we have not found any problems with our data yet, we are ready to move on to the next steps.  First we need to normalize between arrays to account for individual inter-array variability.
@@ -249,7 +249,7 @@ print(p)
 dev.off()
 ```
 
-<img src="https://github.com/icnn/Microarray-Tutorials/blog/master/Illumina/mds_batch.pdf" width = "500">
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Illumina/mds_batch.pdf" width = "500">
 
 Although it is difficult to observe any clear clustering, we still need to remove any batch effects that are present.  We will do this using `ComBat()` from the sva package.  Note that if your data has any single batch samples, these must be dropped because the batch effects cannot be distinguished from other differences.
 
@@ -281,8 +281,8 @@ print(p)
 dev.off()
 ```
 
-<img src="https://github.com/icnn/Microarray-Tutorials/blog/master/Illumina/mds_diagnosis_combat.pdf" width = "500">
-<img src="https://github.com/icnn/Microarray-Tutorials/blog/master/Illumina/mds_batch_combat.pdf" width = "500">
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Illumina/mds_diagnosis_combat.pdf" width = "500">
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Illumina/mds_batch_combat.pdf" width = "500">
 
 #### <a name="5"></a>5. Outlier Removal 
 
@@ -297,7 +297,7 @@ plot(tree.combat, main = "Hierarchical Clustering Sammples")
 dev.off()
 ```
 
-<img src="https://github.com/icnn/Microarray-Tutorials/blog/master/Illumina/clustering_combat.pdf" width = "500">
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Illumina/clustering_combat.pdf" width = "500">
 
 We can see that 1294_CA3 is a clear outlier.  We can now check if connectivity-based statistics also indicate this is an outlier, and if there are any other outliers.
 
@@ -317,7 +317,7 @@ print(p)
 dev.off()
 ```
 
-<img src="https://github.com/icnn/Microarray-Tutorials/blog/master/Illumina/connectivity_combat.pdf" width = "500">
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Illumina/connectivity_combat.pdf" width = "500">
 
 #### <a name="6"></a>6. QC on Normalized Data
 We can then remove any samples in which the absolute value of the Z-score of the connectivity is greater than 2, and then remake our QC plots.
@@ -339,7 +339,7 @@ p <- p + theme(legend.position = "none", panel.grid.major = element_blank(), pan
 ggsave(filename = "boxplot_rmout.jpg", plot = p, family = "Oxygen", width = 15 , height = 8)
 ```
 
-<img src="https://github.com/icnn/Microarray-Tutorials/blog/master/Illumina/boxplot_rmout.jpg" width = "500">
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Illumina/boxplot_rmout.jpg" width = "500">
 
 ##### (b) Histogram
 ```R
@@ -351,7 +351,7 @@ print(p)
 dev.off()
 ```
 
-<img src="https://github.com/icnn/Microarray-Tutorials/blog/master/Illumina/histogram_rmout.pdf" width = "500">
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Illumina/histogram_rmout.pdf" width = "500">
 
 #### (c) MDS Plot
 ```R
@@ -366,7 +366,7 @@ print(p)
 dev.off()
 ```
 
-<img src="https://github.com/icnn/Microarray-Tutorials/blog/master/Illumina/mds_diagnosis_rmout.pdf" width = "500">
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Illumina/mds_diagnosis_rmout.pdf" width = "500">
 
 #### <a name="7"></a>7. Covariate Analysis 
 We don’t want the other factors (ie. sex, age) to be correlated with disease state (Diagnosis), since this will confound our analysis (we won't be able to tell the difference between covariate effects). Thus, we want the p-value of the t-test (or ANOVA F-test, if you have multiple disease states) of the coefficients from a linear model predicting factors such as age, gender, batch, etc. from disease state to be _greater than_ 0.05. If this is not the case for one of your factors, then you will need to take steps to remove confounders. _This step of the analysis is discussed in more detail in [Shared Features](https://github.com/icnn/Microarray-Tutorials/wiki/Shared-Features)_ .
@@ -400,9 +400,9 @@ plot(p)
 dev.off()
 ```
 
-<img src="https://github.com/icnn/Microarray-Tutorials/blog/master/Illumina/age_boxplot.pdf" width = "500">
-<img src="https://github.com/icnn/Microarray-Tutorials/blog/master/Illumina/sex_boxplot.pdf" width = "500">
-<img src="https://github.com/icnn/Microarray-Tutorials/blog/master/Illumina/batch_boxplot.pdf" width = "500">
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Illumina/age_boxplot.pdf" width = "500">
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Illumina/sex_boxplot.pdf" width = "500">
+<img src="https://github.com/icnn/Microarray-Tutorials/blob/master/Illumina/batch_boxplot.pdf" width = "500">
 
 #### <a name="8"></a>8. Collapse Rows
 Many probes are duplicates for the same genes.  We want to collapse our dataset down so that it we only have one probe per gene.  This will simplify downstream analyses where duplicate genes may cause problems.  The `collapseRows()` function from the WGCNA package can be used to do this very efficiently.  You can choose how exactly to summarize probes, but the default setting works well in most cases. The default setting is to take the probe set with the maximum mean (across samples) as the final ensembl gene row for your datExpr.  
